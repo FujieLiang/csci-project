@@ -3,16 +3,17 @@ function addBook(){
     let genre = document.getElementById("genre").value;
     let author = document.getElementById("author").value;
     let rating = document.getElementById("rating").value;
-
+    let status = document.getElementById("status").value;
     let li = document.createElement("li");
      li.innerHTML = `
         <strong>${title}</strong><br>
         Genre:${genre}<br>
         Author:${author}<br>
-        Rating:${rating}<br>
+        Rating:<span class="rating">${rating}</span>
         Status:<span class="status">${status}</span><br>
 <button onclick="changeStatus(this)">ChangeStatus</button>
 <button onclick="deleteBook(this)">Delete</button>
+<button onclick="rateBook(this)">Rate</button>
 `;
 
 document.getElementById("bookList").appendChild(li);
@@ -39,7 +40,7 @@ function deleteBook(button){
     let li = button.parentElement;
     li.remove();
 }
-function searchBooks(){
+function searchBooks(button){
     let input = document.getElementById("search").value.toLowerCase();
     let books = document.querySelectorAll("#bookList li");
     books.forEach(function(book){
@@ -53,4 +54,10 @@ function searchBooks(){
         }
     })
     
+}
+function rateBook(button){
+    let newRating = prompt("Enter rating(1-5 stars)");
+    let book = button.parentElement;
+    let ratingSpan = book.querySelector(".rating");
+    ratingSpan.textContent = newRating;
 }

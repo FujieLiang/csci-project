@@ -7,7 +7,7 @@
         <link rel="stylesheet" href="style.css">
     </head>
     <body>
-        <h1>My Reading List</h1>
+        <h1>Book List</h1>
         <div class="form">
             <input id="title" placeholder="Book title">
             <input id="genre" placeholder="Genre">
@@ -20,8 +20,15 @@
                 <option value="Completed">Completed</option>
             </select>
             <button onclick="addBook()">Add Book</button>
-            <ul id="bookList"> </ul>
-        </div> 
+            <label for ="sortSelect">Sort by:</label>
+            <select id="sortSelect" onchange="sortBooks()">
+                <option value="title">Title</option>
+                <option value="author">Author</option>
+                <option value="genre">Genre</option>
+                <option value="status">Status</option>
+            </select>
+        </div>
+        <ul id="bookList"> </ul>
         <script src="script.js"></script>
     </body>
 </html>
