@@ -12,14 +12,16 @@
             <input id="title" placeholder="Book title">
             <input id="genre" placeholder="Genre">
             <input id="author"placeholder="Author">
+            <input id="search"placeholder="Search by title or author" onkeyup="searchBooks()">
+            <input id="rating"placeholder="Rating(1-5)">
             <select id="status">
                 <option value="To Read">To read</option>
                 <option value="Reading">Reading</option>
                 <option value="Completed">Completed</option>
             </select>
             <button onclick="addBook()">Add Book</button>
-        </div>
-        <ul id="bookList"> </ul>
+            <ul id="bookList"> </ul>
+        </div> 
         <script src="script.js"></script>
     </body>
 </html>

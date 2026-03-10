@@ -2,12 +2,14 @@ function addBook(){
     let title = document.getElementById("title").value;
     let genre = document.getElementById("genre").value;
     let author = document.getElementById("author").value;
+    let rating = document.getElementById("rating").value;
 
     let li = document.createElement("li");
      li.innerHTML = `
         <strong>${title}</strong><br>
         Genre:${genre}<br>
         Author:${author}<br>
+        Rating:${rating}<br>
         Status:<span class="status">${status}</span><br>
 <button onclick="changeStatus(this)">ChangeStatus</button>
 <button onclick="deleteBook(this)">Delete</button>
@@ -18,6 +20,7 @@ document.getElementById("bookList").appendChild(li);
 document.getElementById("title").value="";
 document.getElementById("genre").value="";
 document.getElementById("author").value="";
+document.getElementById("rating").value="";
 }
 function changeStatus(button){
     let statusSpan = button.parentElement.querySelector(".status");
@@ -35,4 +38,19 @@ function changeStatus(button){
 function deleteBook(button){
     let li = button.parentElement;
     li.remove();
+}
+function searchBooks(){
+    let input = document.getElementById("search").value.toLowerCase();
+    let books = document.querySelectorAll("#bookList li");
+    books.forEach(function(book){
+        let text = book.innerText.toLowerCase();
+        if(text.includes(input)){
+            book.style.display = "block"; 
+        }
+        else{
+            book.style.display = "none";
+
+        }
+    })
+    
 }
